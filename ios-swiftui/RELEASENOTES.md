@@ -1,4 +1,7 @@
 # Release Notes
+### 1.19.2 (30.11.2026)
+- Please refer to the release notes [v1.19.2](https://github.com/Netvent/storyly-sdk/blob/master/ios/RELEASENOTES.md#1192-30112026) of native ios sdk
+
 ### 1.19.1 (23.11.2026)
 - Please refer to the release notes [v1.19.1](https://github.com/Netvent/storyly-sdk/blob/master/ios/RELEASENOTES.md#1191-23112026) of native ios sdk
 
