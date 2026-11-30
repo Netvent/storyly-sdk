@@ -4,6 +4,80 @@ SHA-256 checksums for the Storyly Android Placement SDK artifacts. Use these val
 
 ---
 
+## SDK Version 1.19.2
+
+### storyly-analytics
+
+| File | SHA-256 |
+| --- | --- |
+| `storyly-analytics-1.19.2.aar` | `fd82a4f7e46537ee8fca53423894444ed96a6db341648ec09b8285fdd45452b6` |
+| `storyly-analytics-1.19.2.pom` | `f01018130ec2ee77c91ad17bad402bb754da801b2f75af7933c3f9a2945de196` |
+
+### storyly-banner
+
+| File | SHA-256 |
+| --- | --- |
+| `storyly-banner-1.19.2.aar` | `35cd23237d259f231b1467e1f0b71e7659d71ef4a3f502d06a05b9a45edc9a24` |
+| `storyly-banner-1.19.2.pom` | `fb45e380c4dfbc35e4d8f6a6a343e8a1b4b47b77b9bcf17a94266d896ad93873` |
+
+### storyly-canvas
+
+| File | SHA-256 |
+| --- | --- |
+| `storyly-canvas-1.19.2.aar` | `20df580dd66743298b458f8797c926b850e538556f4ad60d58bb0032377e5e49` |
+| `storyly-canvas-1.19.2.pom` | `e1026fe73dab04b640ecbd56dda6b96731b9dbf83578ef71f07e631d5e237d7d` |
+
+### storyly-core
+
+| File | SHA-256 |
+| --- | --- |
+| `storyly-core-1.19.2.aar` | `a82a1f9ed49c20c5cf92e46f111f5d8d7b5129d178317cad54abf43a0a6b706a` |
+| `storyly-core-1.19.2.pom` | `01119332a24bcac90d7e1ea7dc1b42922af859a90e9d06136e4f003ed633db8d` |
+
+### storyly-coreinternal
+
+| File | SHA-256 |
+| --- | --- |
+| `storyly-coreinternal-1.19.2.aar` | `56c370afda656fd3135546bdb52fbf1cbd823a6f1532c300c24c4fb9b5a5f11f` |
+| `storyly-coreinternal-1.19.2.pom` | `3f1ef65ccd916b6012e6fab4065829a838a005c7f0e74563e7615de0463ef721` |
+
+### storyly-placement
+
+| File | SHA-256 |
+| --- | --- |
+| `storyly-placement-1.19.2.aar` | `29fc1e1d5968a86a60e7d106e1f71c5157e98157aff26d52ea46bc963f80c463` |
+| `storyly-placement-1.19.2.pom` | `56d10c7efc00004a05f3eed5e4c7070399434a233e485b70a5759ca25894a2d5` |
+
+### storyly-retailmedia
+
+| File | SHA-256 |
+| --- | --- |
+| `storyly-retailmedia-1.19.2.aar` | `9a539f67c041d49b360553c908e0c4859eb20747cc93db916e91673cdcba367a` |
+| `storyly-retailmedia-1.19.2.pom` | `fad2691baa459d84abe9c5a836cadeef1753b116f04561ff1eeef52f94fcad70` |
+
+### storyly-storybar
+
+| File | SHA-256 |
+| --- | --- |
+| `storyly-storybar-1.19.2.aar` | `a80c39b48b3c2349a7798793a42e99592f4b1b98b8713da34d10e9f18e8f23ac` |
+| `storyly-storybar-1.19.2.pom` | `efc33ab76254aead488bd7fc19512918ef8f17470e835c4427da7b319221ae5e` |
+
+### storyly-swipecard
+
+| File | SHA-256 |
+| --- | --- |
+| `storyly-swipecard-1.19.2.aar` | `a8dcda4c4667a8a56f1489d0c152355c656ade7bee058e8d3224a8a0772347d7` |
+| `storyly-swipecard-1.19.2.pom` | `7c72a739e2e96bfa17af7fabc1054827542111dca4b6c14d0a59fd6f388a3d17` |
+
+### storyly-videofeed
+
+| File | SHA-256 |
+| --- | --- |
+| `storyly-videofeed-1.19.2.aar` | `5c3c14547412c49c8a4d463757096b3d65dc85b943683e5c367434c66fce5424` |
+| `storyly-videofeed-1.19.2.pom` | `f7471448b11966b0e97e4eeebcd343bb216df59727b272f4cf44b24343ea7779` |
+
+---
+
 ## SDK Version 1.19.1
 
 ### storyly-analytics
