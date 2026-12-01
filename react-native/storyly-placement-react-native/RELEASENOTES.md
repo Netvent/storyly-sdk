@@ -1,6 +1,12 @@
 # Release Notes
+### 1.19.3 (01.12.2026)
+* improved reuse flow for widgets in case of specific config changes
+* fixed color transparency of quiz interactive component options in story bar and video feed widgets
+* fixed a rare crash in case of reinit while presenter in shown in story bar and video feed widgets on ios platform
+* fixed an rtl misalignment issue in swipe card widget on ios platform
+
 ### 1.19.2 (24.11.2026)
-* added reload method to placement data provider 
+* added reload method to placement data provider
 
 ### 1.19.1 (23.11.2026)
 * added reuse mechanism for widgets in case of reinit
