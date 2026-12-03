@@ -1,4 +1,10 @@
 # Release Notes
+### 1.20.1 (03.12.2026)
+* improved sharing video stories to Instagram Stories in story bar widget
+* improved sharing video feeds to Instagram Stories in video feed widget
+* improved product card image to use the matched product's image in story bar widget
+* improved product card image to use the matched product's image in video feed widget
+
 ### 1.19.2 (30.11.2026)
 * improved reuse flow for widgets in case of specific config changes
 * fixed color transparency of quiz interactive component options in story bar and video feed widgets
