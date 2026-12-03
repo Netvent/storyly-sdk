@@ -4,6 +4,17 @@ SHA-256 checksums for the Storyly Android Placement Compose SDK artifacts. Use t
 
 ---
 
+## SDK Version 1.20.1
+
+### storyly-placement-compose
+
+| File | SHA-256 |
+| --- | --- |
+| `storyly-placement-compose-1.20.1.aar` | `f5faf0c39ef762073790e820620981264230d86a2027d77f3c979228ab7eb861` |
+| `storyly-placement-compose-1.20.1.pom` | `8a6a93d5ce65be31a6f6d9a8176a42b6bcfa11d43bf0029ad87218fa7a326731` |
+
+---
+
 ## SDK Version 1.19.2
 
 ### storyly-placement-compose
