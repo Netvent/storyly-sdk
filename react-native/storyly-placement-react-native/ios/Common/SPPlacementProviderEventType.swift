@@ -1,9 +1,9 @@
 import Foundation
 
 @objc public enum SPPlacementProviderEventType: Int {
-    case onLoad
-    case onLoadFail
-    case onHydration
+    case onLoad = 0
+    case onLoadFail = 1
+    case onHydration = 2
     
     public var eventName: String {
         switch self {

@@ -1,7 +1,7 @@
 import Foundation
 import StorylyCore
 
-@objc public class SPLogManager: NSObject {
+@objc(SPLogManager) public class SPLogManager: NSObject {
 
     @objc public static func setLogLevel(_ level: String) {
         STRLog.logLevel = decodeLogLevel(level)

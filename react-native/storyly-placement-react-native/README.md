@@ -22,6 +22,16 @@ import { StorylyPlacementReactNativeView } from "storyly-placement-react-native"
 ```
 
 
+### Logging
+
+Storyly Placement logs are off by default. To opt in, set a log level once at app startup. The level applies to both the React Native wrapper and the native Storyly Placement SDK.
+
+```js
+import { StorylyLog } from "storyly-placement-react-native";
+
+StorylyLog.setLogLevel("debug"); // "debug" | "warning" | "error" | "off"
+```
+
 ## Contributing
 
 - [Development workflow](CONTRIBUTING.md#development-workflow)
