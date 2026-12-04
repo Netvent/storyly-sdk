@@ -1,6 +1,14 @@
 # Release Notes
 
-## 1.20.1 (20.11.2026)
+### 1.21.0 (04.12.2026)
+
+- added per-layer font support for Button, Swipe, Product Tag, Product Card and Product Catalog layers, CTA layers now use the font weight and style set on the layer
+- added Quiz background color support, the answers area now uses the background color set in Storyly Studio
+- fixed layers with a font that has no url overriding the widget font when that font is not available on the page
+- fixed mobile/desktop detection of layers on wide screens, devices with a mobile user agent now get the mobile layout only on phone-sized viewports
+- updated Quiz layer colors and borders in light and dark themes to match the Storyly Studio design
+
+### 1.20.1 (20.11.2026)
 
 - fixed bold and italic text disappearing in text blocks that use a custom font
 - fixed box-animated text layers (e.g. Bounce) moving around their top-left corner instead of their center, so text animations now match the Storyly Studio preview
