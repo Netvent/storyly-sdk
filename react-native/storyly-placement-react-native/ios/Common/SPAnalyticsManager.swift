@@ -2,7 +2,7 @@ import Foundation
 import StorylyAnalytics
 import StorylyCore
 
-@objc public class SPAnalyticsManager: NSObject {
+@objc(SPAnalyticsManager) public class SPAnalyticsManager: NSObject {
     @objc public static let shared = SPAnalyticsManager()
 
     private override init() {

@@ -1,4 +1,4 @@
-import { NativeModules, Platform } from 'react-native';
+import NativeStorylyAnalytics from './newarch/NativeStorylyAnalytics';
 
 export interface StorylyAnalyticsNative {
   // Initializes the analytics module with the given config JSON.
@@ -10,18 +10,10 @@ export interface StorylyAnalyticsNative {
 
 const LINKING_ERROR =
   `The package 'storyly-placement-react-native' doesn't seem to be linked. Make sure: \n\n` +
-  Platform.select({ ios: "- You have run 'pod install'\n", default: '' }) +
   '- You rebuilt the app after installing the package\n' +
   '- You are not using Expo managed workflow\n';
 
-const NativeModule = (() => {
-  try {
-    return require('./newarch/NativeStorylyAnalytics')
-      .default as StorylyAnalyticsNative;
-  } catch (error) {
-    return NativeModules.StorylyAnalytics as StorylyAnalyticsNative;
-  }
-})();
+const NativeModule = NativeStorylyAnalytics as StorylyAnalyticsNative | null;
 
 export default NativeModule
   ? NativeModule

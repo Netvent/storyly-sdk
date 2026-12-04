@@ -2,7 +2,7 @@ import Foundation
 import StorylyPlacement
 @_spi(InternalFramework) import StorylyCore
 
-@objc public class SPPlacementProviderManager: NSObject {
+@objc(SPPlacementProviderManager) public class SPPlacementProviderManager: NSObject {
     @objc public static let shared = SPPlacementProviderManager()
     
     private var providers: [String: SPPlacementProviderWrapper] = [:]
@@ -26,7 +26,7 @@ import StorylyPlacement
     }
 }
 
-@objc public class SPPlacementProviderWrapper: NSObject {
+@objc(SPPlacementProviderWrapper) public class SPPlacementProviderWrapper: NSObject {
     @objc public let id: String
     @objc public lazy var provider: STRPlacementDataProvider = {
         return STRPlacementDataProvider()
