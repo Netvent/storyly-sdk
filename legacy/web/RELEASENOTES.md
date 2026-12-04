@@ -1,5 +1,12 @@
 # Release Notes
 
+### 4.16.0 - 04.12.2026 [for cdn](https://web-story.storyly.io/sdk/4.16.0/storyly-web.js)
+
+- added per-layer font support for Button, Swipe, Product Tag, Product Card and Product Catalog layers, CTA layers now use the font weight and style set on the layer
+- added Quiz background color support, the answers area now uses the background color set in Storyly Studio
+- fixed layers with a font that has no url overriding the widget font when that font is not available on the page
+- updated Quiz layer colors and borders in light and dark themes to match the Storyly Studio design
+
 ### 4.15.2 - 23.11.2026 [for cdn](https://web-story.storyly.io/sdk/4.15.2/storyly-web.js)
 
 - fixed story groups not appearing on pages with a strict Content-Security-Policy, the SDK no longer needs worker-src or inline style attributes and also reads the nonce from the new cspNonce parameter or a csp-nonce meta tag
