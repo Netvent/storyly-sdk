@@ -26,7 +26,7 @@ let package = Package(
     dependencies: [
         .package(name: "ReactNative", path: "../../../../xcframeworks"),
         .package(name: "React-GeneratedCode", path: "../../../ios"),
-        .package(url: "https://github.com/Netvent/storyly-placement-ios.git", exact: "1.19.2"),
+        .package(url: "https://github.com/Netvent/storyly-placement-ios.git", exact: "1.20.1"),
     ],
     targets: [
         .target(

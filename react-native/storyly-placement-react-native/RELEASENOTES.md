@@ -1,4 +1,16 @@
 # Release Notes
+### 1.20.1 (09.12.2026)
+* IMPORTANT! 1.19.3 is the last version with cocoapods and legacy architecture support
+* added swift package manager support on ios platform
+* increased minimum supported react native version to 0.88
+* increased minimum ios deployment target to 15.1 
+* removed cocoapods support on ios platform
+* removed legacy architecture support, new architecture is required
+* improved sharing video stories to Instagram Stories in story bar widget
+* improved sharing video feeds to Instagram Stories in video feed widget
+* improved product card image to use the matched product's image in story bar widget
+* improved product card image to use the matched product's image in video feed widget
+
 ### 1.19.3 (01.12.2026)
 * improved reuse flow for widgets in case of specific config changes
 * fixed color transparency of quiz interactive component options in story bar and video feed widgets
