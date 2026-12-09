@@ -5,7 +5,7 @@ import StorylyCore
 import StorylyStoryBar
 import StorylyVideoFeed
 
-@objc public class SPStorylyPlacementView: UIView {
+@objc(SPStorylyPlacementView) public class SPStorylyPlacementView: UIView {
     private var providerId: String?
     private var placementView: STRPlacementView?
     internal var widgetMap: [String: WeakReference<STRWidgetController>] = [:]

@@ -19,9 +19,8 @@
     "lib",
     "android",
     "ios",
-    "cpp",
+    "Package.swift",
     "*.podspec",
-    "react-native.config.js",
     "!ios/build",
     "!android/build",
     "!android/gradle",
@@ -39,9 +38,9 @@
     "prepare": "bob build",
     "typecheck": "tsc",
     "lint": "eslint \"src/**/*.{js,ts,tsx}\"",
-    "bootstrap": "yarn example && yarn install && yarn example pods update && yarn codegen:android",
+    "bootstrap": "yarn example && yarn install && yarn example spm && yarn codegen:android",
     "codegen:android": "cd example/android && ./gradlew generateCodegenArtifactsFromSchema && cd ../..",
-    "invalidate-cache": "del-cli yarn.lock node_modules android/build android/.gradle android/.idea example/node_modules example/yarn.lock example/android/.gradle example/android/.idea example/android/build ios/Pods"
+    "invalidate-cache": "del-cli yarn.lock node_modules android/build android/.gradle android/.idea example/node_modules example/yarn.lock example/ios/build example/android/.gradle example/android/.idea example/android/build"
   },
   "keywords": [
     "react-native",
@@ -68,18 +67,18 @@
     "registry": "https://registry.npmjs.org/"
   },
   "devDependencies": {
-    "@react-native-community/cli": "20.0.1",
-    "@react-native/babel-preset": "0.81.1",
-    "@types/react": "^19.1.12",
+    "@react-native-community/cli": "20.2.0",
+    "@react-native/babel-preset": "0.88.1",
+    "@types/react": "^19.2.0",
     "del-cli": "^6.0.0",
-    "react": "19.1.0",
-    "react-native": "0.81.1",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
     "react-native-builder-bob": "^0.40.16",
     "typescript": "^5.9.2"
   },
   "peerDependencies": {
     "react": "*",
-    "react-native": "*"
+    "react-native": ">=0.88.0"
   },
   "workspaces": [
     "example"
@@ -113,7 +112,14 @@
     "ios": {
       "componentProvider": {
         "StorylyPlacementReactNativeView": "StorylyPlacementReactNativeView"
+      },
+      "modulesProvider": {
+        "StorylyPlacementProvider": "StorylyPlacementProvider",
+        "StorylyAnalytics": "StorylyAnalytics"
       }
     }
+  },
+  "swiftpmConfig": {
+    "name": "StorylyPlacementReactNative"
   }
 }

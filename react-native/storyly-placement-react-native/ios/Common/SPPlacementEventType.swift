@@ -1,14 +1,14 @@
 import Foundation
 
 @objc public enum SPPlacementEventType: Int {
-  case onWidgetReady
-  case onFail
-  case onVisibilityChange
-  case onEvent
-  case onActionClicked
-  case onProductEvent
-  case onUpdateCart
-  case onUpdateWishlist
+  case onWidgetReady = 0
+  case onFail = 1
+  case onVisibilityChange = 2
+  case onEvent = 3
+  case onActionClicked = 4
+  case onProductEvent = 5
+  case onUpdateCart = 6
+  case onUpdateWishlist = 7
   
   public var eventName: String {
     switch self {

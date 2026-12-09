@@ -1,5 +1,6 @@
 import Foundation
 import StorylyCore
+import UIKit
 
 internal func encodeToJson(_ dictionary: [String: Any?]) -> String? {
   let filtered = dictionary.compactMapValues { $0 }

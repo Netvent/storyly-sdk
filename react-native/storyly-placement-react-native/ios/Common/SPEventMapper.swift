@@ -5,8 +5,9 @@
 //  Created by Haldun Melih Fadillioglu on 16.12.2025.
 //
 
+import Foundation
 
-@objc public class SPEventMapper: NSObject {
+@objc(SPEventMapper) public class SPEventMapper: NSObject {
   @objc public class func mapProviderEvent(_ event: SPPlacementProviderEventType) -> String {
     return event.eventName
   }

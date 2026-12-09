@@ -5,7 +5,7 @@
 #import <react/renderer/components/StorylyPlacementReactNativeViewSpec/Props.h>
 #import <react/renderer/components/StorylyPlacementReactNativeViewSpec/RCTComponentViewHelpers.h>
 
-#import "RCTFabricComponentsPlugins.h"
+#import <React/RCTFabricComponentsPlugins.h>
 #import "StorylyPlacementReactNative-Swift.h"
 
 using namespace facebook::react;

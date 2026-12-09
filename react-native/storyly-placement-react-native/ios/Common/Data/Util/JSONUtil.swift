@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import StorylyCore
 
 internal func encodeToJson(_ dictionary: [String: Any?]) -> String? {
