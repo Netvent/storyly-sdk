@@ -61,7 +61,7 @@ import StorylyPlacement
             }
             
             
-            let placementConfig = decodeSTRPlacementConfig(config, token: token)
+            let placementConfig = decodeSTRPlacementConfig(config, token: token) { SPDartPriceFormatter(providerId: self.id) }
             placementConfig.setFramework(framework: "flutter")
             
             self.providerDelegate = STRProviderDelegateImpl(wrapper: self)
