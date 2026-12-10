@@ -49,6 +49,13 @@ android {
         minSdk = 24
     }
 
+    // Native bridge for the synchronous price formatter callback (see src/main/cpp).
+    externalNativeBuild {
+        cmake {
+            path = "src/main/cpp/CMakeLists.txt"
+        }
+    }
+
     dependencies {
         testImplementation("org.jetbrains.kotlin:kotlin-test")
         testImplementation("org.mockito:mockito-core:5.0.0")
