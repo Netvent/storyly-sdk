@@ -33,14 +33,21 @@ final class SPDartPriceFormatter: NSObject, STRPriceFormatter {
         super.init()
     }
 
+    /// The SDK stores some prices as Float. Widening one directly turns 19.99 into
+    /// 19.989999771118164, so go through Float's description, the shortest text that
+    /// round-trips.
+    private static func doubleValue(of number: NSNumber) -> Double {
+        guard String(cString: number.objCType) == "f" else { return number.doubleValue }
+        return Double("\(number.floatValue)") ?? number.doubleValue
+    }
+
     func format(price: NSNumber?, currency: String) -> String? {
         guard let callback = spPriceFormatCallback,
               let thread = spPriceFormatThread,
               pthread_equal(thread, pthread_self()) != 0 else {
             return fallback.format(price: price, currency: currency)
         }
-        // Going through the decimal string keeps 19.99 from a Float as 19.99.
-        let value = price.flatMap { Double($0.stringValue) } ?? price?.doubleValue ?? 0
+        let value = price.map { Self.doubleValue(of: $0) } ?? 0
         let result = providerId.withCString { providerPointer in
             currency.withCString { currencyPointer in
                 callback(providerPointer, value, price != nil ? 1 : 0, currencyPointer)
