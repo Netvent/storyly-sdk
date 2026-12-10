@@ -12,7 +12,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/Netvent/storyly-placement-ios.git", exact: "1.19.2")
+        .package(url: "https://github.com/Netvent/storyly-placement-ios.git", exact: "1.20.1")
     ],
     targets: [
         .target(

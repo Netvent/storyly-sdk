@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Netvent/storyly-placement-ios.git",
       "state" : {
-        "revision" : "0f0d994b141378e490a8ae8e329f1114b35cae7d",
-        "version" : "1.19.2"
+        "revision" : "bb0011e6c7b5b05f8d324a93fa806e2e2ae6778f",
+        "version" : "1.20.1"
       }
     }
   ],
