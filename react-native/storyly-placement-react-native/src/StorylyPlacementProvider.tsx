@@ -14,6 +14,7 @@ import type {
   STRProductItem,
 } from './data';
 import StorylyPlacementProviderNative from './native/StorylyPlacementProviderNative';
+import { registerPriceFormatter, unregisterPriceFormatter } from './StorylyPriceFormatter';
 
 export interface STRPlacementDataProviderListener {
   onLoad?: (event: PlacementLoadEvent) => void;
@@ -44,6 +45,19 @@ let providerIdCounter = 0;
 const generateProviderId = (): string => {
   providerIdCounter += 1;
   return `provider_${providerIdCounter}_${Date.now()}`;
+};
+
+// Functions cannot cross the bridge; native only needs to know whether a price formatter is set.
+const serializeConfig = (config: STRPlacementConfig): string => {
+  const { productConfig } = config;
+  if (!productConfig) return JSON.stringify(config);
+  return JSON.stringify({
+    ...config,
+    productConfig: {
+      ...productConfig,
+      hasPriceFormatter: typeof productConfig.priceFormatter === 'function',
+    },
+  });
 };
 
 const setupEventListeners = (
@@ -100,9 +114,12 @@ export const useSTRPlacementDataProvider = (
   config: STRPlacementConfig,
   listener?: STRPlacementDataProviderListener
 ): STRPlacementDataProvider => {
-  const configJson = useMemo(() => JSON.stringify(config), [config]);
+  const configJson = useMemo(() => serializeConfig(config), [config]);
   const configJsonRef = useRef(configJson);
   configJsonRef.current = configJson;
+
+  const priceFormatterRef = useRef(config.productConfig?.priceFormatter);
+  priceFormatterRef.current = config.productConfig?.priceFormatter;
 
   const [provider, setProvider] = useState<STRPlacementDataProvider>({
     providerId: null,
@@ -137,11 +154,16 @@ export const useSTRPlacementDataProvider = (
 
   useEffect(() => {
     const currentProviderId = generateProviderId();
+    let destroyed = false;
     StorylyPlacementProviderNative.createProvider(currentProviderId).then(() => {
+      if (destroyed) return;
+      registerPriceFormatter(currentProviderId, () => priceFormatterRef.current);
       setProvider(createProviderInstance(currentProviderId));
     })
 
     return () => {
+      destroyed = true;
+      unregisterPriceFormatter(currentProviderId);
       StorylyPlacementProviderNative.destroyProvider(currentProviderId);
     };
   }, []);

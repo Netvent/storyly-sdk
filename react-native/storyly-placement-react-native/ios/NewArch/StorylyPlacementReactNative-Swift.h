@@ -37,6 +37,13 @@ typedef NS_ENUM(NSInteger, SPPlacementProviderEventType) {
 - (void)trackWithEventJson:(NSString *)eventJson;
 @end
 
+@interface SPPriceFormatterBridge : NSObject
+@property (class, nonatomic, readonly, strong) SPPriceFormatterBridge *shared;
+@property (nonatomic, copy, nullable) BOOL (^sendRequest)(NSString *);
+- (BOOL)resolveWithRequestId:(NSInteger)requestId handled:(BOOL)handled value:(NSString * _Nullable)value;
+- (void)releaseAll;
+@end
+
 @interface SPPlacementProviderWrapper : NSObject
 @property (nonatomic, readonly, copy) NSString *id;
 @property (nonatomic, copy, nullable) void (^sendEvent)(NSString *, SPPlacementProviderEventType, NSString *);

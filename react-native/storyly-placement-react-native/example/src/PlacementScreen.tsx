@@ -12,10 +12,6 @@ export const PlacementScreen = ({ name, token }: { name: string, token: string }
     const placementConfig: STRPlacementConfig = {
         token: token,
         testMode: true,
-        productConfig: {
-            isFallbackEnabled: true,
-            isCartEnabled: true,
-        },
         shareConfig: {
             shareUrl: 'https://www.google.com',
             facebookAppId: '1234567890',

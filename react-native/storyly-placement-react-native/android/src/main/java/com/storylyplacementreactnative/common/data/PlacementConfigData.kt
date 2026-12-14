@@ -6,10 +6,15 @@ import com.appsamurai.storyly.core.config.placement.STRPlacementConfig
 import com.appsamurai.storyly.core.config.placement.STRProductConfig
 import com.appsamurai.storyly.core.config.placement.STRShareConfig
 import com.appsamurai.storyly.core.config.placement.STRTheme
+import com.appsamurai.storyly.core.util.formatter.STRPriceFormatter
 import com.storylyplacementreactnative.common.data.product.decodeSTRProductItem
 
 
-fun decodeSTRPlacementConfig(config: Map<String, Any?>, token: String): STRPlacementConfig {
+fun decodeSTRPlacementConfig(
+    config: Map<String, Any?>,
+    token: String,
+    priceFormatter: STRPriceFormatter? = null,
+): STRPlacementConfig {
     val builder = STRPlacementConfig.Builder()
 
     (config["testMode"] as? Boolean)?.let { builder.setTestMode(it) }
@@ -31,7 +36,7 @@ fun decodeSTRPlacementConfig(config: Map<String, Any?>, token: String): STRPlace
     (config["userProperties"] as? Map<String, String>)?.let { userProps ->
         builder.setUserProperties(userProps)
     }
-    decodeSTRProductConfig(config["productConfig"] as? Map<String, Any?>)?.let { productConfig ->
+    decodeSTRProductConfig(config["productConfig"] as? Map<String, Any?>, priceFormatter)?.let { productConfig ->
         builder.setProductConfig(productConfig)
     }
     decodeSTRShareConfig(config["shareConfig"] as? Map<String, Any?>)?.let { shareConfig ->
@@ -43,9 +48,16 @@ fun decodeSTRPlacementConfig(config: Map<String, Any?>, token: String): STRPlace
     return builder.build(token)
 }
 
-fun decodeSTRProductConfig(productConfig: Map<String, Any?>?): STRProductConfig? {
-    productConfig ?: return null
+fun decodeSTRProductConfig(
+    productConfig: Map<String, Any?>?,
+    priceFormatter: STRPriceFormatter? = null,
+): STRProductConfig? {
+    if (productConfig == null && priceFormatter == null) return null
     val builder = STRProductConfig.Builder()
+    // The formatter itself lives in JS. The bridge formatter is set on every config, also
+    // when JS has none: the SDK keeps the formatter of the first config when it reuses a
+    // widget, so a formatter the app adds later would otherwise never be called.
+    priceFormatter?.let { builder.setPriceFormatter(it) }
     return builder.build()
 }
 

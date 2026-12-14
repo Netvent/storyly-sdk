@@ -18,8 +18,24 @@ RCT_EXPORT_MODULE(StorylyPlacementProvider)
 {
     if (self = [super init]) {
         _listenerCount = 0;
+
+        __weak StorylyPlacementProvider *weakSelf = self;
+        [SPPriceFormatterBridge shared].sendRequest = ^BOOL(NSString *request) {
+            StorylyPlacementProvider *strongSelf = weakSelf;
+            if (!strongSelf || strongSelf->_listenerCount == 0) {
+                return NO;
+            }
+            [strongSelf sendEventWithName:@"storylyPriceFormat" body:request];
+            return YES;
+        };
     }
     return self;
+}
+
+- (void)invalidate
+{
+    // JS is going away; requests still waiting for it fall back to the default format.
+    [[SPPriceFormatterBridge shared] releaseAll];
 }
 
 - (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
@@ -78,6 +94,13 @@ RCT_EXPORT_MODULE(StorylyPlacementProvider)
     if (wrapper) {
         [wrapper hydrateWishlistWithProductsJson:productsJson];
     }
+}
+
+// MARK: - Price Formatter
+
+- (NSNumber *)resolvePriceFormat:(double)requestId handled:(BOOL)handled value:(NSString * _Nullable)value
+{
+    return @([[SPPriceFormatterBridge shared] resolveWithRequestId:(NSInteger)requestId handled:handled value:value]);
 }
 
 // MARK: - Logging
