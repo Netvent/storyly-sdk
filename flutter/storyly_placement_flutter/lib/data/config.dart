@@ -65,15 +65,25 @@ class STRPlacementConfig {
   }
 }
 
+/// Formats a product price for display. Return `null` to hide the price.
+///
+/// Called synchronously while the SDK lays out product views, so it must be
+/// fast and must not wait on anything asynchronous.
+typedef STRPriceFormatter = String? Function(double? price, String currency);
+
 class STRProductConfig {
-  STRProductConfig();
+  /// Custom price formatter. When `null` the SDK formats prices with the
+  /// device locale.
+  final STRPriceFormatter? priceFormatter;
+
+  STRProductConfig({this.priceFormatter});
 
   factory STRProductConfig.fromJson(Map<String, dynamic> json) {
     return STRProductConfig();
   }
 
   Map<String, dynamic> toJson() {
-    return {};
+    return {'hasPriceFormatter': priceFormatter != null};
   }
 }
 

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'storyly_price_formatter_bridge.dart';
 import 'storyly_placement_platform_interface.dart';
 import 'data/config.dart';
 import 'data/product.dart';
@@ -75,6 +76,7 @@ class STRPlacementDataProvider {
     _disposed = true;
 
     _providers.remove(_providerId);
+    StorylyPriceFormatterBridge.setFormatter(_providerId, null);
 
     await StorylyPlacementFlutterPlatform.instance.destroyProvider(_providerId);
 
@@ -89,6 +91,10 @@ class STRPlacementDataProvider {
     STRPlacementDataProviderListener? listener,
   }) {
     _listener = listener;
+    StorylyPriceFormatterBridge.setFormatter(
+      _providerId,
+      config.productConfig?.priceFormatter,
+    );
     return StorylyPlacementFlutterPlatform.instance.updateConfig(
       _providerId,
       jsonEncode(config.toJson()),

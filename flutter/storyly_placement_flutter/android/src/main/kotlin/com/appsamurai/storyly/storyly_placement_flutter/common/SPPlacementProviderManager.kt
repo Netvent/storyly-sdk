@@ -68,7 +68,7 @@ class SPPlacementProviderWrapper(
         val token = config["token"] as? String ?: return
 
 
-        val placementConfig = decodeSTRPlacementConfig(config, token)
+        val placementConfig = decodeSTRPlacementConfig(config, token) { SPDartPriceFormatter(id, context) }
         placementConfig.framework = "flutter"
 
         provider.apply {

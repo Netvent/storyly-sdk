@@ -6,10 +6,15 @@ import com.appsamurai.storyly.core.config.placement.STRPlacementConfig
 import com.appsamurai.storyly.core.config.placement.STRProductConfig
 import com.appsamurai.storyly.core.config.placement.STRShareConfig
 import com.appsamurai.storyly.core.config.placement.STRTheme
+import com.appsamurai.storyly.core.util.formatter.STRPriceFormatter
 import com.appsamurai.storyly.storyly_placement_flutter.common.data.product.decodeSTRProductItem
 
 
-fun decodeSTRPlacementConfig(config: Map<String, Any?>, token: String): STRPlacementConfig {
+fun decodeSTRPlacementConfig(
+    config: Map<String, Any?>,
+    token: String,
+    priceFormatter: (() -> STRPriceFormatter)? = null,
+): STRPlacementConfig {
     val builder = STRPlacementConfig.Builder()
 
     (config["testMode"] as? Boolean)?.let { builder.setTestMode(it) }
@@ -31,7 +36,7 @@ fun decodeSTRPlacementConfig(config: Map<String, Any?>, token: String): STRPlace
     (config["userProperties"] as? Map<String, String>)?.let { userProps ->
         builder.setUserProperties(userProps)
     }
-    decodeSTRProductConfig(config["productConfig"] as? Map<String, Any?>)?.let { productConfig ->
+    decodeSTRProductConfig(config["productConfig"] as? Map<String, Any?>, priceFormatter)?.let { productConfig ->
         builder.setProductConfig(productConfig)
     }
     decodeSTRShareConfig(config["shareConfig"] as? Map<String, Any?>)?.let { shareConfig ->
@@ -43,9 +48,15 @@ fun decodeSTRPlacementConfig(config: Map<String, Any?>, token: String): STRPlace
     return builder.build(token)
 }
 
-fun decodeSTRProductConfig(productConfig: Map<String, Any?>?): STRProductConfig? {
+fun decodeSTRProductConfig(
+    productConfig: Map<String, Any?>?,
+    priceFormatter: (() -> STRPriceFormatter)? = null,
+): STRProductConfig? {
     productConfig ?: return null
     val builder = STRProductConfig.Builder()
+    if (productConfig["hasPriceFormatter"] == true && priceFormatter != null) {
+        builder.setPriceFormatter(priceFormatter())
+    }
     return builder.build()
 }
 

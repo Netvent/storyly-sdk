@@ -2,7 +2,7 @@ import Foundation
 import StorylyPlacement
 import StorylyCore
 
-func decodeSTRPlacementConfig(_ config: [String: Any], token: String) -> STRPlacementConfig {
+func decodeSTRPlacementConfig(_ config: [String: Any], token: String, priceFormatter: (() -> STRPriceFormatter)? = nil) -> STRPlacementConfig {
   let builder = STRPlacementConfig.Builder()
   
   if let testMode = config["testMode"] as? Bool {
@@ -34,7 +34,7 @@ func decodeSTRPlacementConfig(_ config: [String: Any], token: String) -> STRPlac
   }
   
   if let productConfigDict = config["productConfig"] as? [String: Any],
-     let productConfig = decodeSTRProductConfig(productConfigDict) {
+     let productConfig = decodeSTRProductConfig(productConfigDict, priceFormatter: priceFormatter) {
     _ = builder.setProductConfig(config: productConfig)
   }
   
@@ -51,8 +51,11 @@ func decodeSTRPlacementConfig(_ config: [String: Any], token: String) -> STRPlac
   return builder.build(token: token)
 }
 
-func decodeSTRProductConfig(_ productConfig: [String: Any]) -> STRProductConfig? {
+func decodeSTRProductConfig(_ productConfig: [String: Any], priceFormatter: (() -> STRPriceFormatter)? = nil) -> STRProductConfig? {
   let builder = STRProductConfig.Builder()
+  if productConfig["hasPriceFormatter"] as? Bool == true, let priceFormatter = priceFormatter {
+    _ = builder.setPriceFormatter(formatter: priceFormatter())
+  }
   return builder.build()
 }
 
