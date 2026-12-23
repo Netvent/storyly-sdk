@@ -19,6 +19,9 @@ __attribute__((unused)) static void SPSwiftInterfacePin(void)
     [wrapper configureWithConfigJson:@""];
     [wrapper hydrateProductsWithProductsJson:@""];
     [wrapper hydrateWishlistWithProductsJson:@""];
+    SPPriceFormatterBridge.shared.sendRequest = ^BOOL(NSString *request) { return NO; };
+    (void)[SPPriceFormatterBridge.shared resolveWithRequestId:0 handled:NO value:nil];
+    [SPPriceFormatterBridge.shared releaseAll];
     SPStorylyPlacementView *view = [[SPStorylyPlacementView alloc] initWithFrame:CGRectZero];
     view.dispatchEvent = ^(SPPlacementEventType eventType, NSString *_Nullable payload) {};
     [view configureWithProviderId:@""];

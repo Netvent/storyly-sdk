@@ -52,6 +52,8 @@ class SPPlacementProviderWrapper(
 
     internal var sendEvent: ((String, SPPlacementProviderEventType, String) -> Unit)? = null
 
+    private val priceFormatter by lazy { SPJSPriceFormatter(id, context) }
+
     // Must refetch even when configJson is unchanged: the JS `reload()` calls this with the same config.
     fun configure(configJson: String) {
         Handler(Looper.getMainLooper()).post {
@@ -68,7 +70,9 @@ class SPPlacementProviderWrapper(
         val token = config["token"] as? String ?: return
 
 
-        val placementConfig = decodeSTRPlacementConfig(config, token)
+        val hasPriceFormatter = (config["productConfig"] as? Map<*, *>)?.get("hasPriceFormatter") == true
+        priceFormatter.enabled = hasPriceFormatter
+        val placementConfig = decodeSTRPlacementConfig(config, token, priceFormatter)
         placementConfig.framework = "rn"
 
         provider.apply {

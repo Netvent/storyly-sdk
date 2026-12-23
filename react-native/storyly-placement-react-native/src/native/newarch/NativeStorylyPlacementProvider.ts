@@ -14,6 +14,9 @@ export interface Spec extends TurboModule {
   hydrateProducts(providerId: string, productsJson: string): void;
   hydrateWishlist(providerId: string, productsJson: string): void;
 
+  // Price formatter
+  resolvePriceFormat(requestId: number, handled: boolean, value: string | null): boolean;
+
   // Logging
   setLogLevel(level: string): void;
 

@@ -1,6 +1,19 @@
 
 
-export interface STRProductConfig {}
+/**
+ * Formats a product price for display.
+ *
+ * Called for every price field of a product, including the ones that are not set
+ * (`null` or `0`). Return `null` to hide a price.
+ *
+ * It is called synchronously while widgets are being displayed, so keep it fast and
+ * do not use promises, network requests or other long running operations in it.
+ */
+export type STRPriceFormatter = (price: number | null, currency: string) => string | null;
+
+export interface STRProductConfig {
+  priceFormatter?: STRPriceFormatter;
+}
 
 export interface STRShareConfig {
   shareUrl?: string;

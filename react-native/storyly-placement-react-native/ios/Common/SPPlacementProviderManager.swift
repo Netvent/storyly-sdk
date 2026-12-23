@@ -36,6 +36,7 @@ import StorylyPlacement
   
     private lazy var delegate = STRProviderDelegateImpl(wrapper: self)
     private lazy var productDelegate = STRProviderProductDelegateImpl(wrapper: self)
+    private lazy var priceFormatter = SPJSPriceFormatter(providerId: id)
     
     init(id: String) {
         self.id = id
@@ -62,7 +63,7 @@ import StorylyPlacement
             }
             
             
-            let placementConfig = decodeSTRPlacementConfig(config, token: token)
+            let placementConfig = decodeSTRPlacementConfig(config, token: token, priceFormatter: self.priceFormatter)
             placementConfig.setFramework(framework: "rn")
             
             self.provider.delegate = self.delegate

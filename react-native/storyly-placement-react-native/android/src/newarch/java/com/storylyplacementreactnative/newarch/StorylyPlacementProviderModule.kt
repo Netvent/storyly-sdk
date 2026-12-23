@@ -8,6 +8,7 @@ import com.facebook.react.module.annotations.ReactModule
 import com.facebook.react.modules.core.DeviceEventManagerModule
 import com.storylyplacementreactnative.NativeStorylyPlacementProviderSpec
 import com.storylyplacementreactnative.common.SPLogManager
+import com.storylyplacementreactnative.common.SPPriceFormatterBridge
 import com.storylyplacementreactnative.common.SPPlacementProviderManager
 
 
@@ -17,11 +18,31 @@ class StorylyPlacementProviderModule(
 ) : NativeStorylyPlacementProviderSpec(reactContext) {
     companion object {
         const val NAME = "StorylyPlacementProvider"
+        private const val PRICE_FORMAT_EVENT = "storylyPriceFormat"
     }
 
+    @Volatile
     private var listenerCount = 0
 
     override fun getName(): String = NAME
+
+    init {
+        SPPriceFormatterBridge.isOnJSThread = { reactContext.isOnJSQueueThread }
+        SPPriceFormatterBridge.sendRequest = { request ->
+            if (listenerCount == 0 || !reactContext.hasActiveReactInstance()) {
+                false
+            } else {
+                sendEvent(PRICE_FORMAT_EVENT, request)
+                true
+            }
+        }
+    }
+
+    override fun invalidate() {
+        // JS is going away; requests still waiting for it fall back to the default format.
+        SPPriceFormatterBridge.releaseAll()
+        super.invalidate()
+    }
 
     @ReactMethod
     override fun createProvider(providerId: String, promise: Promise) {
@@ -53,6 +74,11 @@ class StorylyPlacementProviderModule(
     @ReactMethod
     override fun hydrateWishlist(providerId: String, productsJson: String) {
         SPPlacementProviderManager.getProvider(providerId)?.hydrateWishlist(productsJson)
+    }
+
+    @ReactMethod(isBlockingSynchronousMethod = true)
+    override fun resolvePriceFormat(requestId: Double, handled: Boolean, value: String?): Boolean {
+        return SPPriceFormatterBridge.resolve(requestId.toInt(), handled, value)
     }
 
     @ReactMethod
