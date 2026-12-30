@@ -31,6 +31,14 @@ export interface STRNetworkConfig {
 export interface STRPlacementConfig {
   token: string;
   testMode?: boolean;
+  /**
+   * Turns privacy mode on for users who do not consent to sharing their data.
+   *
+   * When `true`, no analytics data and no targeting data leaves the device. Content is
+   * still displayed, but personalized and targeted content is not returned.
+   * Defaults to `false`.
+   */
+  privacyMode?: boolean;
   locale?: string;
   layoutDirection?: 'ltr' | 'rtl';
   theme?: 'dark' | 'light';
