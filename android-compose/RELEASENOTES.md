@@ -1,4 +1,7 @@
 # Release Notes
+### 1.21.0 (30.12.2026)
+- Please refer to the release notes [v1.21.0](https://github.com/Netvent/storyly-sdk/blob/master/android/RELEASENOTES.md#1210-30122026) of native android sdk
+
 ### 1.20.1 (03.12.2026)
 - Please refer to the release notes [v1.20.1](https://github.com/Netvent/storyly-sdk/blob/master/android/RELEASENOTES.md#1201-03122026) of native android sdk
 
