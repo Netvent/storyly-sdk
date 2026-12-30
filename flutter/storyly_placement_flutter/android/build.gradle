@@ -60,7 +60,7 @@ android {
         testImplementation("org.jetbrains.kotlin:kotlin-test")
         testImplementation("org.mockito:mockito-core:5.0.0")
 
-        implementation "com.appsamurai.storyly:storyly-placement:1.20.1"
+        implementation "com.appsamurai.storyly:storyly-placement:1.21.0"
     }
 
     testOptions {
