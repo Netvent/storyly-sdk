@@ -18,6 +18,7 @@ fun decodeSTRPlacementConfig(
     val builder = STRPlacementConfig.Builder()
 
     (config["testMode"] as? Boolean)?.let { builder.setTestMode(it) }
+    (config["privacyMode"] as? Boolean)?.let { builder.setPrivacyMode(it) }
     (config["locale"] as? String)?.let { builder.setLocale(it) }
     (config["layoutDirection"] as? String)?.let { layoutDir ->
         builder.setLayoutDirection(

@@ -9,6 +9,10 @@ func decodeSTRPlacementConfig(_ config: [String: Any], token: String, priceForma
     _ = builder.setTestMode(isTest: testMode)
   }
   
+  if let privacyMode = config["privacyMode"] as? Bool {
+    _ = builder.setPrivacyMode(isPrivacyMode: privacyMode)
+  }
+  
   if let locale = config["locale"] as? String {
     _ = builder.setLocale(locale: locale)
   }
