@@ -1,6 +1,13 @@
 class STRPlacementConfig {
   final String token;
   final bool? testMode;
+
+  /// Turns privacy mode on for users who do not consent to sharing their data.
+  ///
+  /// When `true`, no analytics data and no targeting data leaves the device.
+  /// Content is still displayed, but personalized and targeted content is not
+  /// returned. Defaults to `false`.
+  final bool? privacyMode;
   final String? locale;
   final String? layoutDirection; // 'ltr' | 'rtl'
   final String? theme; // 'dark' | 'light'
@@ -14,6 +21,7 @@ class STRPlacementConfig {
   STRPlacementConfig({
     required this.token,
     this.testMode,
+    this.privacyMode,
     this.locale,
     this.layoutDirection,
     this.theme,
@@ -29,6 +37,7 @@ class STRPlacementConfig {
     return STRPlacementConfig(
       token: json['token'],
       testMode: json['testMode'],
+      privacyMode: json['privacyMode'],
       locale: json['locale'],
       layoutDirection: json['layoutDirection'],
       theme: json['theme'],
@@ -52,6 +61,7 @@ class STRPlacementConfig {
     return {
       'token': token,
       'testMode': testMode,
+      'privacyMode': privacyMode,
       'locale': locale,
       'layoutDirection': layoutDirection,
       'theme': theme,
