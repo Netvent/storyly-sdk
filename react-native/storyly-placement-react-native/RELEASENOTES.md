@@ -1,4 +1,25 @@
 # Release Notes
+### 1.21.0 (30.12.2026)
+* added privacy mode support in placement config
+* added tablet support for horizontal story bar and video feed widgets
+* added fit sizing support with position and background color for media in canvas widget
+* added custom font support for button, swipe up, product tag, product card and product catalog interactive components
+* added text color support for swipe up interactive component
+* added group information to bar impression events in story bar and video feed widgets
+* improved product requests with response caching
+* fixed custom price formatter being overwritten by the default one
+* fixed autoplay issue when progress indicator is disabled in banner widget
+* fixed missing first bar impression event in story bar and video feed widgets on ios platform
+* fixed a crash on long-running loop in banner widget on ios platform
+* fixed wrong slide selection after swipe for RTL carousels in banner widget on ios platform
+* fixed video visibility issue before playback in canvas widget on ios platform
+* fixed slide transition issue for carousels with spacing in banner widget on android platform
+* fixed autoplay issue for RTL carousels in banner widget on android platform
+* fixed black background behind the presenter on devices with display cutout in story bar and video feed widgets on android platform
+* fixed late loaded interactive components appearing on the wrong story in story bar and video feed widgets on android platform
+* fixed loading indicator staying visible after skipping stories in story bar and video feed widgets on android platform
+* improved font download and caching mechanism on android platform
+
 ### 1.20.1 (09.12.2026)
 * IMPORTANT! 1.19.3 is the last version with cocoapods and legacy architecture support
 * added swift package manager support on ios platform
