@@ -1,4 +1,21 @@
 # Release Notes
+### 1.21.0 (30.12.2026)
+* added privacy mode support in placement config
+* added tablet support for horizontal story bar and video feed widgets
+* added fit sizing support with position and background color for media in canvas widget
+* added custom font support for button, swipe up, product tag, product card and product catalog interactive components
+* added text color support for swipe up interactive component
+* added group information to bar impression events in story bar and video feed widgets
+* improved product requests with response caching
+* improved font download and caching mechanism
+* fixed custom price formatter being overwritten by the default one
+* fixed autoplay issue when progress indicator is disabled in banner widget
+* fixed slide transition issue for carousels with spacing in banner widget
+* fixed autoplay issue for RTL carousels in banner widget
+* fixed black background behind the presenter on devices with display cutout in story bar and video feed widgets
+* fixed late loaded interactive components appearing on the wrong story in story bar and video feed widgets
+* fixed loading indicator staying visible after skipping stories in story bar and video feed widgets
+
 ### 1.20.1 (03.12.2026)
 * improved sharing video stories to Instagram Stories in story bar widget
 * improved sharing video feeds to Instagram Stories in video feed widget
