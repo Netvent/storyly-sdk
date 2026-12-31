@@ -1,4 +1,11 @@
 # Release Notes
+### 4.23.0 (31.12.2026)
+* added custom font support per layer for button, swipe up, product tag, product card and product catalog interactive components
+* added text color support for swipe up interactive component
+* improved caching of downloaded custom fonts
+* fixed rating interactive component interaction bug in vertical feed on liquid glass
+* fixed a bug related to missing first impression events of story bar and vertical feed
+
 ### 4.22.2 (09.11.2026)
 * added sponsorship information for story groups ve video feeds
 
