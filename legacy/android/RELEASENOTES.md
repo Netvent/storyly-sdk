@@ -1,4 +1,10 @@
 # Release Notes
+### 4.23.0 (31.12.2026)
+* added custom font support per layer for button, swipe up, product tag, product card and product catalog interactive components
+* added text color support for swipe up interactive component
+* improved download and caching of custom fonts
+* fixed a bug related to late loaded layers of skipped stories in story bar and vertical feed
+
 ### 4.21.3 (09.11.2026)
 * IMPORTANT! moved SDK distribution from Maven Central to Storyly's Maven repository, please check [documentation](https://docs.storyly.io/v2.0/docs/android-initial-sdk-setup)
 * added sponsorship information for story groups ve video feeds
