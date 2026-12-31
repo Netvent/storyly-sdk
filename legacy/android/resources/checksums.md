@@ -4,6 +4,17 @@ SHA-256 checksums for the Storyly Android Legacy SDK artifacts. Use these values
 
 ---
 
+## SDK Version 4.23.0
+
+### storyly
+
+| File | SHA-256 |
+| --- | --- |
+| `storyly-4.23.0.aar` | `cf13a709d5aa8b5f121026e7bca85e5ec68a201028f1d3a7ca0bd4494389971b` |
+| `storyly-4.23.0.pom` | `de45993e020b70144a202883d9e95c0baa9f29df253dd6f95cb05b116c249eef` |
+
+---
+
 ## SDK Version 4.21.3
 
 ### storyly
